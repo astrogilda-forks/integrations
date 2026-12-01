@@ -6,14 +6,16 @@ A TRACE Trust Record says what an agent was and what it ran under. This integrat
 
 - `examples/` holds five signed Trust Records and the effect store their references resolve against. The two observer statements in `examples/source/` are copied byte for byte from [vectors-observed-effect at v0.15.0](https://github.com/probityai/agent-evidence-vectors/tree/v0.15.0/vectors-observed-effect); everything else regenerates from one published seed.
 - `tests/` verifies every record with released `agentrust-trace`, then recomputes the relying party's verdict for each case from the committed bytes: verified, digest mismatch, unresolved, and observer key not configured.
-- CI also replays the whole published corpus the statements come from, pinned to one release.
+- CI also replays the whole published corpus the statements come from, at the release pinned with hashes in [`requirements/probityai-observed-effect-fixed.txt`](../../requirements/probityai-observed-effect-fixed.txt). Dependabot bumps that pin.
 
 ## Run it
 
 ```
 pip install -e "integrations/probityai-observed-effect[test]"
 python -m pytest integrations/probityai-observed-effect/tests
-uvx agent-evidence-vectors==0.15.0 --corpus vectors-observed-effect
+python3.13 -m venv /tmp/replay
+/tmp/replay/bin/pip install --require-hashes -r requirements/probityai-observed-effect-fixed.txt
+/tmp/replay/bin/agent-evidence-vectors --corpus vectors-observed-effect
 ```
 
 ## What it does NOT claim

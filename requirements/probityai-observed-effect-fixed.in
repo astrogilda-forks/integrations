@@ -1,0 +1,8 @@
+# Compile with:
+#   uv pip compile requirements/probityai-observed-effect-fixed.in --generate-hashes --universal \
+#     --python-version 3.13 -o requirements/probityai-observed-effect-fixed.txt
+# The corpus replay step in .github/workflows/probityai-observed-effect-conformance.yml.
+# It runs in its own Python 3.13 interpreter on every matrix leg. Dependabot bumps this
+# pin, and the workflow's paths filter includes this file, so each corpus release reaches
+# main only through a pull request whose replay has already run.
+agent-evidence-vectors==0.39.0

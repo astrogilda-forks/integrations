@@ -4,17 +4,22 @@
 #           as drift detection.
 # fixed     installs the agentrust-trace version named in integration.yaml
 #           tested_against, so that claim cannot move underneath itself.
-# Both replay the published vectors-observed-effect corpus pinned to one release.
+# Both replay the published vectors-observed-effect corpus at the release pinned,
+# with hashes, in requirements/probityai-observed-effect-fixed.txt. Dependabot
+# bumps that file and the paths filter below includes it, so a new corpus release
+# arrives as a pull request whose replay has already run.
 # This integration is an external-evidence-source and asserts no TRACE level.
 name: probityai-observed-effect conformance
 on:
   push:
     paths:
       - "integrations/probityai-observed-effect/**"
+      - "requirements/probityai-observed-effect-fixed.*"
       - ".github/workflows/probityai-observed-effect-conformance.yml"
   pull_request:
     paths:
       - "integrations/probityai-observed-effect/**"
+      - "requirements/probityai-observed-effect-fixed.*"
       - ".github/workflows/probityai-observed-effect-conformance.yml"
   schedule:
     - cron: "0 6 * * 1"   # weekly: catch drift against the latest released packages
@@ -60,5 +65,5 @@ jobs:
       - name: Replay the published observed-effect corpus
         run: |
           "${{ steps.replay-python.outputs.python-path }}" -m venv "$RUNNER_TEMP/replay"
-          "$RUNNER_TEMP/replay/bin/pip" install "agent-evidence-vectors==0.15.0"
+          "$RUNNER_TEMP/replay/bin/pip" install --require-hashes -r requirements/probityai-observed-effect-fixed.txt
           "$RUNNER_TEMP/replay/bin/agent-evidence-vectors" --corpus vectors-observed-effect
